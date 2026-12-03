@@ -83,7 +83,7 @@ static char *ask_shelf_place(){
     return answer.string_value;
 }
 
-static bool yes_or_no(){
+static bool yes_or_no(){ // kan döpa om till answer_yes eller yes_question så att användning med if-satser blir tydligare
     char* question = "enter y if you are sure";
     answer_t answer = ask_question(question,not_empty,strdup_answer_t);
     char* answer_char = answer.string_value;
