@@ -3,7 +3,7 @@
 static bool is_in_menu(char *let){
     int c = toupper(let[0]);
 
-    if (strlen(let)<1){return false;}
+    if (strlen(let)<1){return false;} // spännande formatering
 
     if(c == 'A' || c == 'L' || c == 'D' || c == 'E' || c == 'S' || c == 'P' || c == 'R' || c == 'Q' || c == '+' || c == '-' || c == '=' || c == 'O'|| c == 'C' )
     {return true;}
@@ -393,6 +393,7 @@ static bool choose_action(char answer,database_t *db){
             return false;
         } else return true;
     }
+    return true;
 }
 
 void run_webstore(){

@@ -449,38 +449,40 @@ void ioopm_show_stock(item_t *item){
     free(arr);
 }
 
-int ioopm_replenish(item_t *item, shelf_t *upd_shelf, database_t *db){ // MA: kan byta namnet "upd_shelf" till "shelf"
-    char *place = upd_shelf->place;
-    value_t result; // MA: kan flytta till raden ovanför "bool found = ..."
-
-    if (upd_shelf->quantity == 0){
-        return -1; //quantity of new shelf is 0 // MA : bra med kommenterer som förklarar returkoderna
+// MA: det var smart att packa ihop allt i databasen (items, shelfs, carts) i en enda variabel db!
+int ioopm_replenish(item_t *item, shelf_t *shelf, database_t *db) { // MA: bytte ut namnet "shelf_upd" till bara "shelf". 
+    if (shelf->quantity == 0){
+        return -1; //quantity of new shelf is 0
+        // MA: det är bra kommenterer som förklarar returkoderna!
     }
 
-    bool found = ioopm_hash_table_lookup(db->shelfs,PTR_AS_ELEM(place), &result); // MA: ett extra mellanslag
+    // MA: flyttade två rader nedåt
+    char *place = shelf->place;
+    value_t result; 
+    bool found = ioopm_hash_table_lookup(db->shelfs, PTR_AS_ELEM(place), &result);
 
-    if (found){ // MA: ett extra mellanslag
+    if (found) {
         item_t *found_item = result.p;
 
-        if (found_item != item){
-            //free_shelf(upd_shelf);
-            return -2; //another item at upd_shelfs place // MA: kan förtydliga: "a different item at shelf"
+        if (found_item != item) {
+            // MA: tog bort utkommenterad rad
+            return -2; //another item at shelfs place
         }
         shelf_t *existing = find_shelf(item, place);
 
-        if (existing == NULL || upd_shelf->quantity <= existing->quantity){
+        if (existing == NULL || shelf->quantity <= existing->quantity) { // MA: behövs nullchecken?
             return -3; //shelf not found or quantity less than existing stock
         }
 
-        existing->quantity = upd_shelf->quantity;
-        free_shelf(upd_shelf);
+        existing->quantity = shelf->quantity;
+        free_shelf(shelf);
         return 0; //success
     }
 
     // Ny lagerplats
-    ioopm_list_append(item->shelfs, PTR_AS_ELEM(upd_shelf));
+    ioopm_list_append(item->shelfs, PTR_AS_ELEM(shelf));
 
-    ioopm_hash_table_insert(db->shelfs,PTR_AS_ELEM(upd_shelf->place),PTR_AS_ELEM(item));
+    ioopm_hash_table_insert(db->shelfs, PTR_AS_ELEM(shelf->place), PTR_AS_ELEM(item));
 
     return 0; //success
 }
