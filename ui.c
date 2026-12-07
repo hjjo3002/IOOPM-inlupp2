@@ -3,7 +3,7 @@
 static bool is_in_menu(char *let){
     int c = toupper(let[0]);
 
-    if (strlen(let)<1){return false;}
+    if (strlen(let)<1){return false;} // spännande formatering
 
     if(c == 'A' || c == 'L' || c == 'D' || c == 'E' || c == 'S' || c == 'P' || c == 'R' || c == 'Q' || c == '+' || c == '-' || c == '=' || c == 'O'|| c == 'C' )
     {return true;}
@@ -74,12 +74,12 @@ static int ask_question_id(){
 }
 
 static size_t ask_quantity(char *question){
-    answer_t answer = ask_question(question, is_number, atoi_answer_t);
+    answer_t answer = ask_question(question, is_positive, atoi_answer_t);
     return (size_t) answer.int_value;
 }
 
 static char *ask_shelf_place(){
-    answer_t answer = ask_question("name of storage location: ", not_empty, strdup_answer_t);
+    answer_t answer = ask_question("name of storage location: ", is_shelf, strdup_answer_t);
     return answer.string_value;
 }
 
@@ -180,8 +180,10 @@ static int ask_question_ioopm_add_to_cart(database_t *db){
 
     item_t *item = find_item(name, db);
     free(name);
-
-    return ioopm_add_to_cart(item, id, quantity, db);
+    
+    if (item != NULL) {
+        return ioopm_add_to_cart(item, id, quantity, db);
+    } else return -3;
 }
 
 static size_t calc_cost_question(database_t *db){
@@ -193,7 +195,9 @@ static size_t calc_cost_question(database_t *db){
 static void ask_question_stock(database_t *db){
     char* name = ask_name("name of item");
     item_t *item = find_item(name,db);
-    ioopm_show_stock(item);
+    if (item != NULL) {
+        ioopm_show_stock(item);
+    }
     free(name);
 }
 
@@ -277,7 +281,7 @@ static void ioopm_add_to_cart_loop(database_t *db){
     do{
         res = ask_question_ioopm_add_to_cart(db);
         if(res==-1){printf("failed, quantity bigger than available stock\n");}
-        
+        if(res==-3){printf("failed, item does not exist\n");}
     }while(res!=0);
 }
 
@@ -386,10 +390,11 @@ static bool choose_action(char answer,database_t *db){
         return true;
     }
     if(answer=='Q'){
-        yes_or_no();
-        return false;
+        if(yes_or_no()) {
+            return false;
+        } else return true;
     }
-    else return false;
+    return true;
 }
 
 void run_webstore(){

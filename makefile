@@ -16,6 +16,9 @@ main: main.o logic.o datastruct.o ui.o utils.o
 
 run: main 
 	./main
+
+valgrind_run: main 
+	$(VALGRIND) ./main
 	
 valgrind_ui: main
 	$(VALGRIND) ./main <webstoretest.txt 
