@@ -26,11 +26,11 @@ bool item_exists(char* name, database_t *db);
 database_t *create_database();
 
 /// @brief frees item_t and its shelf list, name and desc
-/// @param item the item_t operated upon
+/// @param item the item_t to be operated upon
 void free_item(item_t *item);
 
-/// @brief 
-/// @param shelf 
+/// @brief frees shelf_t and its place string
+/// @param shelf the shelf_t to be operated upon
 void free_shelf(shelf_t *shelf);
 
 /// @brief frees the database_t and its item_t's and hash_table_t's
@@ -85,9 +85,9 @@ int ioopm_replenish(item_t *item, shelf_t *upd_shelf, database_t *db);
 /// @return the created cart_t
 cart_t* ioopm_create_cart(int id,database_t *db);
 
-/// @brief 
-/// @param id 
-/// @param db 
+/// @brief removes cart_t with said id from database_t and frees it
+/// @param id int of the id of the cart_t
+/// @param db database_t operated upon
 void ioopm_remove_cart(int id, database_t *db);
 
 /// @brief adds said item with said quantity to cart_t with said id in database_t 
@@ -115,28 +115,27 @@ int ioopm_remove_from_cart(item_t *item, int id, size_t quantity, database_t *db
 /// @return size_t of the total price
 size_t ioopm_calculate_cost(int id, database_t *db);
 
-/// @brief checkouts a cart with said id, removes carts stock from db
-/// @param id int of cart_t id
-/// @param db database_t operated upon
-/// @return 0 if succeeded, -1 if cart not found, -2 if remove from shelfs failed
-/// @note Deducts purchased quantities from shelves and
-///       removes and frees the cart after successful checkout.
+/// @brief Checks out a cart with the given ID, deducting its items from warehouse shelves and freeing the cart.
+/// @param id the ID of the cart to check out
+/// @param db the database operated upon
+/// @return 0 on success, -1 if the cart is not found, -2 if deducting stock from shelves fails
+/// @note Verifies stock availability before modifying shelves. Frees the cart after a successful checkout.
 int ioopm_checkout(int id, database_t *db);
 
-/// @brief 
-/// @param name 
-/// @param db 
-/// @return 
+/// @brief looks up and returns an item_t by name in database_t
+/// @param name item_t's name
+/// @param db database_t operated upon
+/// @return pointer to item_t if found, otherwise NULL
 item_t *find_item(char* name, database_t* db);
 
-/// @brief 
-/// @param item 
-/// @param place 
-/// @return 
+/// @brief looks up and returns a shelf_t by place in an item_t's shelf list
+/// @param item item_t whose shelfs are searched
+/// @param place shelf_t's place string
+/// @return pointer to shelf_t if found, otherwise NULL
 shelf_t *find_shelf(item_t *item, char *place);
 
-/// @brief 
-/// @param id 
-/// @param db 
-/// @return 
+/// @brief looks up and returns a cart_t by id in database_t
+/// @param id int of the id of the cart_t
+/// @param db database_t operated upon
+/// @return pointer to cart_t if found, otherwise NULL
 cart_t *find_cart(int id, database_t *db);

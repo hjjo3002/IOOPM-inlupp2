@@ -112,3 +112,16 @@ bool is_positive(char *str) {
     return true;
 }
 
+bool is_shelf(char *str)
+{
+    int length = strlen(str);
+    
+    if (length == 3){
+        if (*str == 'A' || *str == 'B' || *str == 'C' || *str == 'D' || *str == 'E'){
+            if (isdigit(str[1]) && isdigit(str[2])){
+                return true;
+            }
+        }
+    }
+    return false;
+}

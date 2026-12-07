@@ -1,0 +1,17 @@
+Feedback från Marcus 261206
+
+Några buggar:
+* Shelfs kan heta vad som helst (inte bara A10, E64 osv) FIX: is_shelf check.
+* Show stock på merch som inte finns ger segfault FIX: nullcheck.
+* Quit bryr sig inte om ifall man skriver Y eller något annat, programmet avslutas ändå FIX: kolla om svaret är Y.
+* Kan replenisha med negativa tal, blir då underflow till stort positivt tal. FIX: använd is_positive istället för is_number inuti ask_quantity.
+* Kan lägga till 0 st av en merch som inte finns i en cart, sedan calculate cost/checkout ger segfault. FIX: kolla om merch existerar innan det läggs in.
+
+Några stilgrejer:
+* Inkonsekvent namngivning: exempelvis remove_item_loop och ioopm_edit_merch_loop. Ha "ioopm" på allt eller inget.
+Fler exempel: ask_question_id, ask_price, yes_or_no, ask_question_ioopm_replenish, calc_cost_question.
+* UI är dock välstrukturerad och det är rätt tydligt vad som är uppdelat mellan ui och logic.
+* Formateringen kunde varit mer konsekvent - mer mellanslag och retur.
+
+Bra jobbat! 
+/ Marcus
