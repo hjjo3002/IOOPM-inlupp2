@@ -165,6 +165,7 @@ static int ask_question_ioopm_replenish(database_t *db){
 
     return res;
 }
+
 static int ask_question_ioopm_add_to_cart(database_t *db){
     int id = ask_question_id();
     cart_t * cart = find_cart(id,db);
@@ -298,7 +299,7 @@ static void ioopm_checkout_loop(database_t *db){
         res = ioopm_checkout(id,db);
 
         if(res==-1){printf("failed, cart not found\n");}
-        if(res==-2){printf("remove from shelfs failed\n");}
+        // checkout kommer aldrig returnera -2
 
     }while(res!=0);
 }
